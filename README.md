@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 1.  Exécuter l’API en local
 Python 3.10+
 
@@ -63,3 +64,7 @@ Port 5000 bloqué → changé dans main.py
 Module Flask non détecté → problème de virtualenv corrigé
 
 Erreur Docker sur les chemins → ajustement du WORKDIR
+=======
+# projet-capstone
+projet fin de session  
+>>>>>>> 83959056daf2efd9c39c55fe505bd0b32bc0285d
