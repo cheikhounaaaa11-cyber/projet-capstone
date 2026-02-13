@@ -58,7 +58,7 @@ Utilisé à la fois en local et dans Docker.
 https://mon-api-viwp.onrender.com
 
 
-# 6. (Optionnel) Problèmes rencontrés
+# 6. Problèmes rencontrés
 Port 5000 bloqué,  changé dans main.py
 
 Module Flask non détecté, problème de virtualenv corrigé
@@ -67,4 +67,3 @@ Erreur Docker sur les chemins,  ajustement du WORKDIR
 =======
 # projet-capstone
 projet fin de session  
->>>>>>> 83959056daf2efd9c39c55fe505bd0b32bc0285d
