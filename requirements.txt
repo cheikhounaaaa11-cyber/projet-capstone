@@ -1,6 +1,8 @@
-flask
+Flask 
+numpy
 scikit-learn
 torch
 onnx
 python-dotenv
+gunicorn
 

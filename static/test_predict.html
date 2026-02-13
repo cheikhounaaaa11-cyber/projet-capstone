@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Tester /predict</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    label { display: block; margin-top: 10px; }
+    input { width: 200px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+    pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+<h2>Tester l'API /predict</h2>
+<form id="predictForm">
+  <label>Price: <input type="number" name="price" value="300000"></label>
+  <label>Bedrooms: <input type="number" name="bedrooms" value="3"></label>
+  <label>Bathrooms: <input type="number" name="bathrooms" value="2"></label>
+  <label>Living Area: <input type="number" name="living_area" value="1500"></label>
+  <label>Lot Area: <input type="number" name="lot_area" value="5000"></label>
+  <label>Floors: <input type="number" name="floors" value="1"></label>
+  <label>Waterfront (0 ou 1): <input type="number" name="waterfront" value="0"></label>
+  <label>View: <input type="number" name="view" value="0"></label>
+  <label>Condition: <input type="number" name="condition" value="3"></label>
+  <label>Construction Quality: <input type="number" name="construction_quality" value="3"></label>
+  <label>Sqft Basement: <input type="number" name="sqft_basement" value="500"></label>
+  <label>Zipcode: <input type="number" name="zipcode" value="98103"></label>
+  <label>Latitude: <input type="number" step="0.0001" name="latitude" value="47.65"></label>
+  <label>Longitude: <input type="number" step="0.0001" name="longitude" value="-122.35"></label>
+  <label>Sqft Living15: <input type="number" name="sqft_living15" value="1500"></label>
+  <label>Sqft Lot15: <input type="number" name="sqft_lot15" value="5000"></label>
+  <label>Sale Year: <input type="number" name="sale_year" value="2025"></label>
+  <label>Sale Month: <input type="number" name="sale_month" value="12"></label>
+  <label>House Age: <input type="number" name="house_age" value="10"></label>
+  <label>Renovated (0 ou 1): <input type="number" name="renovated" value="0"></label>
+  <button type="button" onclick="predict()">Envoyer la requête</button>
+</form>
+
+<h3>Résultat :</h3>
+<pre id="result"></pre>
+
+<script>
+async function predict() {
+  const form = document.getElementById("predictForm");
+  const data = {};
+  for (let element of form.elements) {
+    if (element.name) data[element.name] = parseFloat(element.value);
+  }
+
+  try {
+    const response = await fetch("https://mon-api-s37j.onrender.com/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    document.getElementById("result").textContent = JSON.stringify(result, null, 2);
+
+  } catch (error) {
+    document.getElementById("result").textContent = "Erreur : " + error;
+  }
+}
+</script>
+</body>
+</html>
