@@ -1,20 +1,20 @@
-<<<<<<< HEAD
-# 1.  Exécuter l’API en local
+# Détection de fraude par carte bancaire
+1. Prérequis
+
 Python 3.10+
-
 pip
+créer un environnement virtuel :
+les commande utilisees:
 
-(Optionnel) créer un environnement virtuel :
-
-
- les commande utilisees:
- python -m venv venv
- venv\Scripts\activate      pour moi c est Windows
+python -m venv venv
+venv\Scripts\activate      pour moi c est sur Windows
 
 
  # Cloner le projet
- git clone <URL_DU_PROJET>
-cd <mon_projet_api>
+ # Cloner le projet
+ git clone https://github.com/cheikhounaaaa11-cyber/projet-capstone.git
+ cd mon_projet_api
+
 
 # Installer les dépendances
 pip install -r requirements.txt
@@ -59,11 +59,11 @@ https://mon-api-viwp.onrender.com
 
 
 # 6. (Optionnel) Problèmes rencontrés
-Port 5000 bloqué → changé dans main.py
+Port 5000 bloqué,  changé dans main.py
 
-Module Flask non détecté → problème de virtualenv corrigé
+Module Flask non détecté, problème de virtualenv corrigé
 
-Erreur Docker sur les chemins → ajustement du WORKDIR
+Erreur Docker sur les chemins,  ajustement du WORKDIR
 =======
 # projet-capstone
 projet fin de session  
